@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Home - LearnHub{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero">
+  <h1>Expand Your Knowledge</h1>
+  <p>Learn from industry experts and advance your career with our comprehensive courses</p>
+  <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+    <a href="/courses" class="btn btn-secondary">Browse Courses</a>
+    {% if not session.get('user_id') %}
+      <a href="/signup" class="btn btn-outline">Get Started</a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Featured Courses -->
+<div class="container page-section">
+  <h2 class="page-title">Featured Courses</h2>
+  <p class="page-subtitle">Discover our most popular courses from leading instructors</p>
+
+  {% if courses %}
+    <div class="courses-grid">
+      {% for course in courses %}
+        <div class="course-card">
+          <div class="course-card-image">
+            {{ course[1][0].upper() }}
+          </div>
+          <div class="course-card-body">
+            <h3 class="course-card-title">{{ course[1] }}</h3>
+            <p class="course-card-instructor">By {{ course[2] }}</p>
+            
+            <div class="course-card-meta">
+              <span class="course-card-meta-item">
+                <strong>Category:</strong> {{ course[3] }}
+              </span>
+              <span class="course-card-meta-item">
+                <strong>Duration:</strong> {{ course[4] }} hours
+              </span>
+            </div>
+
+            <div class="course-card-footer">
+              <span class="course-price">${{ course[5] }}</span>
+              <a href="/payment/{{ course[0] }}" class="btn btn-primary btn-small">Enroll</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-warning" style="text-align: center;">
+      No courses available at the moment. Check back soon!
+    </div>
+  {% endif %}
+</div>
+
+<!-- CTA Section -->
+<div style="background-color: #3b41f8; padding: 3rem 2rem; text-align: center; margin-top: 3rem;">
+  <div class="container">
+    <h2 class="page-title">Ready to Start Learning?</h2>
+    <p class="page-subtitle" style="margin-bottom: 2rem;">Join thousands of students advancing their careers</p>
+    {% if not session.get('user_id') %}
+      <a href="/signup" class="btn btn-primary">Sign Up Today</a>
+    {% else %}
+      <a href="/courses" class="btn btn-primary">View All Courses</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

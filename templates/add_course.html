@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Add Course - LearnHub Admin{% endblock %}
+
+{% block content %}
+<div class="container page-section">
+  <h2 class="page-title">Add New Course</h2>
+  <p class="page-subtitle">Create a new course for your platform</p>
+
+  <div style="max-width: 700px; margin: 0 auto;">
+    <div class="form-container">
+      {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+      {% endif %}
+
+      {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+      {% endif %}
+
+      <form method="POST" action="/add_course" novalidate>
+        <!-- Course Title -->
+        <div class="form-group">
+          <label for="title">Course Title *</label>
+          <input 
+            type="text" 
+            id="title" 
+            name="title" 
+            required 
+            placeholder="e.g., Advanced Web Development with React"
+            aria-label="Course Title"
+          >
+          <small class="text-muted" style="display: block; margin-top: 0.25rem;">Make it descriptive and engaging</small>
+        </div>
+
+        <!-- Instructor Name -->
+        <div class="form-group">
+          <label for="instructor">Instructor Name *</label>
+          <input 
+            type="text" 
+            id="instructor" 
+            name="instructor" 
+            required 
+            placeholder="e.g., John Smith"
+            aria-label="Instructor Name"
+          >
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label for="category">Category *</label>
+          <select id="category" name="category" required aria-label="Course Category">
+            <option value="">-- Select a category --</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Mobile Development">Mobile Development</option>
+            <option value="Data Science">Data Science</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="Cloud Computing">Cloud Computing</option>
+            <option value="Machine Learning">Machine Learning</option>
+            <option value="DevOps">DevOps</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+          </select>
+        </div>
+
+        <!-- Duration -->
+        <div class="form-group">
+          <label for="duration">Course Duration (in hours) *</label>
+          <input 
+            type="number" 
+            id="duration" 
+            name="duration" 
+            required 
+            placeholder="40"
+            min="1"
+            max="500"
+            aria-label="Course Duration"
+          >
+          <small class="text-muted" style="display: block; margin-top: 0.25rem;">Total hours for course completion</small>
+        </div>
+
+        <!-- Price -->
+        <div class="form-group">
+          <label for="price">Course Price ($) *</label>
+          <div style="display: flex; align-items: center;">
+            <span style="padding: 0.75rem; background-color: var(--gray-light); border-radius: 6px 0 0 6px; font-weight: 600;">$</span>
+            <input 
+              type="number" 
+              id="price" 
+              name="price" 
+              required 
+              placeholder="99.99"
+              min="0"
+              step="0.01"
+              aria-label="Course Price"
+              style="border-radius: 0 6px 6px 0;"
+            >
+          </div>
+          <small class="text-muted" style="display: block; margin-top: 0.25rem;">Set 0 for free courses</small>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label for="description">Course Description (Optional)</label>
+          <textarea 
+            id="description" 
+            name="description" 
+            placeholder="Describe what students will learn in this course..."
+            style="resize: vertical; min-height: 150px;"
+            aria-label="Course Description"
+          ></textarea>
+          <small class="text-muted" style="display: block; margin-top: 0.25rem;">Use this to highlight key skills and outcomes</small>
+        </div>
+
+        <!-- Difficulty Level -->
+        <div class="form-group">
+          <label for="level">Difficulty Level *</label>
+          <select id="level" name="level" required aria-label="Difficulty Level">
+            <option value="">-- Select difficulty --</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+
+        <!-- Requirements -->
+        <div class="form-group">
+          <label for="requirements">Prerequisites (Optional)</label>
+          <textarea 
+            id="requirements" 
+            name="requirements" 
+            placeholder="List any prerequisite knowledge needed..."
+            style="resize: vertical; min-height: 100px;"
+            aria-label="Course Requirements"
+          ></textarea>
+        </div>
+
+        <!-- Form Actions -->
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+          <button type="submit" class="btn btn-primary" style="flex: 1;">Create Course</button>
+          <a href="/admin" class="btn btn-outline" style="flex: 1; text-align: center;">Cancel</a>
+        </div>
+      </form>
+
+      <!-- Helpful Tips -->
+      <div style="background-color: #F0F9F7; padding: 1.5rem; border-radius: 12px; margin-top: 2rem; border-left: 4px solid var(--primary);">
+        <h4 style="color: var(--secondary); margin-bottom: 1rem;">Tips for Creating Courses</h4>
+        <ul style="list-style-position: inside; color: var(--gray-dark); line-height: 1.8;">
+          <li>Use clear, descriptive titles that help students find your course</li>
+          <li>Set competitive prices based on market research and course value</li>
+          <li>Write detailed descriptions to improve discoverability</li>
+          <li>Specify prerequisites to ensure student success</li>
+          <li>Choose the appropriate difficulty level for your target audience</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

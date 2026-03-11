@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - LearnHub{% endblock %}
+
+{% block content %}
+<div class="container page-section">
+  <div class="form-container">
+    <h2>Create Your Account</h2>
+    <p class="text-muted mb-3">Join thousands of learners and start your journey today</p>
+
+    {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/signup" novalidate>
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input 
+          type="text" 
+          id="name" 
+          name="name" 
+          required 
+          placeholder="John Doe"
+          aria-label="Full Name"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          required 
+          placeholder="you@example.com"
+          aria-label="Email Address"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          required 
+          placeholder="Create a strong password"
+          aria-label="Password"
+          minlength="6"
+        >
+        <small class="text-muted" style="display: block; margin-top: 0.25rem;">At least 6 characters</small>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+
+      <p class="text-center mt-3">
+        Already have an account? <a href="/login">Log in here</a>
+      </p>
+    </form>
+  </div>
+</div>
+{% endblock %}

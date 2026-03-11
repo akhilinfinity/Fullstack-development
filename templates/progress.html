@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Course Progress - LearnHub{% endblock %}
+
+{% block content %}
+<div class="container page-section">
+  <h2 class="page-title">Track Your Progress</h2>
+  <p class="page-subtitle">Update your course completion status</p>
+
+  <div style="max-width: 800px; margin: 0 auto;">
+    <!-- Progress Overview Cards -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+      <div style="background-color: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);">
+        <p class="text-muted" style="margin-bottom: 0.75rem;">Total Courses</p>
+        <h3 style="color: var(--primary); font-size: 2.5rem; font-weight: 700;">8</h3>
+      </div>
+
+      <div style="background-color: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);">
+        <p class="text-muted" style="margin-bottom: 0.75rem;">Completed</p>
+        <h3 style="color: var(--success); font-size: 2.5rem; font-weight: 700;">3</h3>
+      </div>
+
+      <div style="background-color: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);">
+        <p class="text-muted" style="margin-bottom: 0.75rem;">In Progress</p>
+        <h3 style="color: var(--primary); font-size: 2.5rem; font-weight: 700;">5</h3>
+      </div>
+
+      <div style="background-color: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);">
+        <p class="text-muted" style="margin-bottom: 0.75rem;">Overall Progress</p>
+        <h3 style="color: var(--primary); font-size: 2.5rem; font-weight: 700;">38%</h3>
+      </div>
+    </div>
+
+    <!-- Progress Form -->
+    <div class="form-container">
+      <h3 style="margin-bottom: 1.5rem;">Update Course Progress</h3>
+
+      {% if success_message %}
+        <div class="alert alert-success">{{ success_message }}</div>
+      {% endif %}
+
+      {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" action="/progress" novalidate>
+        <div class="form-group">
+          <label for="course">Select Course *</label>
+          <select id="course" name="course" required aria-label="Select Course">
+            <option value="">-- Choose a course --</option>
+            <option value="1">Advanced Web Development</option>
+            <option value="2">Python for Data Science</option>
+            <option value="3">Mobile App Development</option>
+            <option value="4">UI/UX Design Fundamentals</option>
+            <option value="5">Cloud Computing with AWS</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="percent">Completion Percentage *</label>
+          <input 
+            type="range" 
+            id="percent" 
+            name="percent" 
+            min="0" 
+            max="100" 
+            value="45"
+            required
+            aria-label="Completion Percentage"
+            style="width: 100%; height: 8px; cursor: pointer; accent-color: var(--primary);"
+          >
+          <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+            <span class="text-muted">0%</span>
+            <span style="font-weight: 700; color: var(--primary);" id="percentValue">45%</span>
+            <span class="text-muted">100%</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Course Notes (Optional)</label>
+          <textarea 
+            id="notes" 
+            name="notes" 
+            placeholder="Add any notes about your progress..."
+            style="resize: vertical; min-height: 120px;"
+            aria-label="Course Notes"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Update Progress</button>
+      </form>
+    </div>
+
+    <!-- Detailed Progress List -->
+    <div class="progress-section" style="margin-top: 2rem;">
+      <h3 style="margin-bottom: 1.5rem;">Your Course Progress</h3>
+
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <!-- Course Progress Item 1 -->
+        <div style="padding: 1rem; border: 1px solid var(--gray-light); border-radius: 12px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Advanced Web Development</h4>
+            <span class="text-muted">45% Complete</span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar">
+              <div class="progress-bar-fill" style="width: 45%;"></div>
+            </div>
+            <span class="progress-percentage">45%</span>
+          </div>
+          <small class="text-muted">Last updated: 2 days ago</small>
+        </div>
+
+        <!-- Course Progress Item 2 -->
+        <div style="padding: 1rem; border: 1px solid var(--gray-light); border-radius: 12px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Python for Data Science</h4>
+            <span class="text-muted">80% Complete</span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar">
+              <div class="progress-bar-fill" style="width: 80%;"></div>
+            </div>
+            <span class="progress-percentage">80%</span>
+          </div>
+          <small class="text-muted">Last updated: 1 hour ago</small>
+        </div>
+
+        <!-- Course Progress Item 3 -->
+        <div style="padding: 1rem; border: 1px solid var(--gray-light); border-radius: 12px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Mobile App Development</h4>
+            <span class="text-muted">25% Complete</span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar">
+              <div class="progress-bar-fill" style="width: 25%;"></div>
+            </div>
+            <span class="progress-percentage">25%</span>
+          </div>
+          <small class="text-muted">Last updated: 1 week ago</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Update percentage display when range slider changes
+  const percentInput = document.getElementById('percent');
+  const percentValue = document.getElementById('percentValue');
+  
+  if (percentInput && percentValue) {
+    percentInput.addEventListener('input', function() {
+      percentValue.textContent = this.value + '%';
+    });
+  }
+</script>
+{% endblock %}

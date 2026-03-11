@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - LearnHub{% endblock %}
+
+{% block content %}
+<div class="container dashboard-container">
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <h1>Welcome Back, {{ session['name'] }}! 👋</h1>
+    <p>Continue your learning journey and explore new courses</p>
+    
+    <div class="dashboard-actions">
+      <a href="/courses" class="btn btn-secondary">View Courses</a>
+      <a href="/" class="btn btn-outline">Browse More</a>
+      <a href="/logout" class="btn btn-secondary">Logout</a>
+    </div>
+  </div>
+
+  <!-- My Courses Section -->
+  <div class="page-section">
+    <h2 class="page-title">My Courses</h2>
+    <p class="page-subtitle">Courses you're currently enrolled in</p>
+
+    {% if enrolled_courses %}
+      <div class="courses-grid">
+        {% for course in enrolled_courses %}
+          <div class="course-card">
+            <div class="course-card-image">
+              {{ course[1][0].upper() }}
+            </div>
+            <div class="course-card-body">
+              <h3 class="course-card-title">{{ course[1] }}</h3>
+              <p class="course-card-instructor">By {{ course[2] }}</p>
+              
+              <div class="course-card-meta">
+                <span class="course-card-meta-item">
+                  <strong>Category:</strong> {{ course[3] }}
+                </span>
+                <span class="course-card-meta-item">
+                  <strong>Duration:</strong> {{ course[4] }} hours
+                </span>
+              </div>
+
+              <div style="margin-top: 1rem;">
+                <div class="progress-bar-container">
+                  <div class="progress-bar">
+                    <div class="progress-bar-fill" style="width: 45%;"></div>
+                  </div>
+                  <span class="progress-percentage">45%</span>
+                </div>
+                <small class="text-muted">In Progress</small>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert alert-warning" style="text-align: center;">
+        <p>You haven't enrolled in any courses yet. <a href="/courses">Browse courses now</a></p>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Quick Links Section -->
+  <div class="page-section">
+    <h2 class="page-title">Quick Links</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+      <a href="/courses" class="btn btn-primary btn-block" style="padding: 1.5rem;">
+        Explore All Courses
+      </a>
+      <a href="/progress" class="btn btn-secondary btn-block" style="padding: 1.5rem;">
+        Update Progress
+      </a>
+      <a href="/logout" class="btn btn-outline btn-block" style="padding: 1.5rem;">
+        Logout
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

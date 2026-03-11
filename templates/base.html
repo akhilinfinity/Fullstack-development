@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}LearnHub - Course Platform{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <div class="navbar">
+        <div class="navbar-brand">LearnHub</div>
+        <ul class="navbar-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/courses">Courses</a></li>
+          {% if session.get('user_id') %}
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/admin" class="text-muted">[Admin]</a></li>
+          {% else %}
+            <li><a href="/login">Login</a></li>
+            <li><a href="/signup">Signup</a></li>
+          {% endif %}
+        </ul>
+        {% if session.get('user_id') %}
+          <div class="navbar-actions">
+            <a href="/logout" class="btn btn-secondary btn-small">Logout</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    {% if messages %}
+      {% for message in messages %}
+        <div class="container mt-2">
+          <div class="alert alert-success">{{ message }}</div>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 LearnHub. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </div>
+  </footer>
+</body>
+</html>

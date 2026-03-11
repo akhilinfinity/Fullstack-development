@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel - LearnHub{% endblock %}
+
+{% block content %}
+<div class="container page-section">
+  <h2 class="page-title">Admin Dashboard</h2>
+  <p class="page-subtitle">Manage courses and platform content</p>
+
+  <!-- Admin Stats -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+    <div style="background-color: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); border-top: 4px solid var(--primary);">
+      <p class="text-muted" style="margin-bottom: 0.75rem;">Total Courses</p>
+      <h3 style="color: var(--primary); font-size: 2rem; font-weight: 700;">12</h3>
+      <small class="text-muted">Active courses</small>
+    </div>
+
+    <div style="background-color: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); border-top: 4px solid var(--success);">
+      <p class="text-muted" style="margin-bottom: 0.75rem;">Total Enrollments</p>
+      <h3 style="color: var(--success); font-size: 2rem; font-weight: 700;">348</h3>
+      <small class="text-muted">Active students</small>
+    </div>
+
+    <div style="background-color: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); border-top: 4px solid var(--warning);">
+      <p class="text-muted" style="margin-bottom: 0.75rem;">Total Revenue</p>
+      <h3 style="color: var(--warning); font-size: 2rem; font-weight: 700;">$34,920</h3>
+      <small class="text-muted">This month</small>
+    </div>
+
+    <div style="background-color: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); border-top: 4px solid var(--danger);">
+      <p class="text-muted" style="margin-bottom: 0.75rem;">Pending Courses</p>
+      <h3 style="color: var(--danger); font-size: 2rem; font-weight: 700;">3</h3>
+      <small class="text-muted">Awaiting approval</small>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div style="margin-bottom: 2rem;">
+    <a href="/add_course" class="btn btn-primary">+ Add New Course</a>
+  </div>
+
+  <!-- Courses Table -->
+  <div class="table-container">
+    <div style="padding: 1rem; border-bottom: 1px solid var(--gray-light); display: flex; justify-content: space-between; align-items: center;">
+      <h3 style="color: var(--secondary); margin: 0;">All Courses</h3>
+      <div style="display: flex; gap: 0.5rem;">
+        <input 
+          type="text" 
+          placeholder="Search courses..." 
+          style="padding: 0.5rem; border: 1px solid var(--gray-light); border-radius: 6px; font-size: 0.9rem; width: 200px;"
+        >
+        <button class="btn btn-outline btn-small">Search</button>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 30%;">Title</th>
+          <th style="width: 20%;">Instructor</th>
+          <th style="width: 15%;">Category</th>
+          <th style="width: 10%;">Duration</th>
+          <th style="width: 10%;">Price</th>
+          <th style="width: 15%;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if courses %}
+          {% for course in courses %}
+            <tr>
+              <td>
+                <strong>{{ course[1] }}</strong>
+              </td>
+              <td>{{ course[2] }}</td>
+              <td>{{ course[3] }}</td>
+              <td>{{ course[4] }} hrs</td>
+              <td><strong>${{ course[5] }}</strong></td>
+              <td>
+                <div style="display: flex; gap: 0.5rem;">
+                  <a href="/edit_course/{{ course[0] }}" class="btn btn-outline btn-small" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Edit</a>
+                  <button onclick="if(confirm('Are you sure?')) window.location.href='/delete_course/{{ course[0] }}'" class="btn btn-outline btn-small" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; color: var(--danger); border-color: var(--danger);">Delete</button>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="6" style="text-align: center; padding: 2rem;">No courses found. <a href="/add_course">Add one now</a></td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div style="text-align: center; margin-top: 2rem;">
+    <div style="display: flex; gap: 0.5rem; justify-content: center;">
+      <a href="#" class="btn btn-outline btn-small">← Previous</a>
+      <a href="#" class="btn btn-primary btn-small" style="opacity: 0.5;">1</a>
+      <a href="#" class="btn btn-outline btn-small">2</a>
+      <a href="#" class="btn btn-outline btn-small">Next →</a>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div style="background-color: var(--white); padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); margin-top: 2rem;">
+    <h3 style="margin-bottom: 1.5rem; color: var(--secondary);">Recent Activity</h3>
+    
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <div style="display: flex; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--gray-light);">
+        <div style="width: 40px; height: 40px; background-color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; flex-shrink: 0;">+</div>
+        <div>
+          <p style="margin-bottom: 0.25rem;"><strong>New course added</strong></p>
+          <small class="text-muted">Advanced Python Programming by Sarah Johnson • 2 hours ago</small>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--gray-light);">
+        <div style="width: 40px; height: 40px; background-color: var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; flex-shrink: 0;">✓</div>
+        <div>
+          <p style="margin-bottom: 0.25rem;"><strong>Enrollment milestone</strong></p>
+          <small class="text-muted">Web Development course reached 50 students • 5 hours ago</small>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--gray-light);">
+        <div style="width: 40px; height: 40px; background-color: var(--warning); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; flex-shrink: 0;">!</div>
+        <div>
+          <p style="margin-bottom: 0.25rem;"><strong>Course updated</strong></p>
+          <small class="text-muted">React Fundamentals course content refreshed • 1 day ago</small>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem;">
+        <div style="width: 40px; height: 40px; background-color: var(--danger); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; flex-shrink: 0;">-</div>
+        <div>
+          <p style="margin-bottom: 0.25rem;"><strong>Course removed</strong></p>
+          <small class="text-muted">Outdated Flash Development course archived • 3 days ago</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

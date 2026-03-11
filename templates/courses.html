@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}All Courses - LearnHub{% endblock %}
+
+{% block content %}
+<div class="container page-section">
+  <h2 class="page-title">All Courses</h2>
+  <p class="page-subtitle">Browse our complete collection of courses from expert instructors</p>
+
+  <!-- Filter Section (Optional) -->
+  <div style="background-color: var(--white); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);">
+    <h3 style="margin-bottom: 1rem; color: var(--secondary);">Filter Courses</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+      <div>
+        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Category</label>
+        <select style="width: 100%; padding: 0.5rem; border: 1px solid var(--gray-light); border-radius: 6px;">
+          <option>All Categories</option>
+          <option>Web Development</option>
+          <option>Mobile Development</option>
+          <option>Data Science</option>
+          <option>UI/UX Design</option>
+        </select>
+      </div>
+      <div>
+        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Price Range</label>
+        <select style="width: 100%; padding: 0.5rem; border: 1px solid var(--gray-light); border-radius: 6px;">
+          <option>All Prices</option>
+          <option>Free</option>
+          <option>Under $50</option>
+          <option>$50 - $100</option>
+          <option>Over $100</option>
+        </select>
+      </div>
+      <div>
+        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Sort By</label>
+        <select style="width: 100%; padding: 0.5rem; border: 1px solid var(--gray-light); border-radius: 6px;">
+          <option>Most Popular</option>
+          <option>Newest</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Courses Grid -->
+  {% if courses %}
+    <div class="courses-grid">
+      {% for course in courses %}
+        <div class="course-card">
+          <div class="course-card-image">
+            {{ course[1][0].upper() }}
+          </div>
+          <div class="course-card-body">
+            <h3 class="course-card-title">{{ course[1] }}</h3>
+            <p class="course-card-instructor">By {{ course[2] }}</p>
+            
+            <div class="course-card-meta">
+              <span class="course-card-meta-item">
+                📚 {{ course[3] }}
+              </span>
+              <span class="course-card-meta-item">
+                ⏱️ {{ course[4] }} hours
+              </span>
+            </div>
+
+            <div style="margin-top: 1rem;">
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+                <span style="color: #FFA500;">★★★★★</span>
+                <span class="text-muted" style="font-size: 0.9rem;">(127 reviews)</span>
+              </div>
+            </div>
+
+            <div class="course-card-footer">
+              <span class="course-price">${{ course[5] }}</span>
+              <a href="/payment/{{ course[0] }}" class="btn btn-primary btn-small">Buy Course</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-warning" style="text-align: center;">
+      <p>No courses available at the moment.</p>
+    </div>
+  {% endif %}
+
+  <!-- Pagination (Optional) -->
+  <div style="text-align: center; margin-top: 2rem;">
+    <div style="display: flex; gap: 0.5rem; justify-content: center;">
+      <a href="#" class="btn btn-outline btn-small">← Previous</a>
+      <a href="#" class="btn btn-primary btn-small" style="opacity: 0.5;">1</a>
+      <a href="#" class="btn btn-outline btn-small">2</a>
+      <a href="#" class="btn btn-outline btn-small">3</a>
+      <a href="#" class="btn btn-outline btn-small">Next →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

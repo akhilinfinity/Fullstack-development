@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}My Courses - LearnHub{% endblock %}
+
+{% block content %}
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('dashboard') }}">Overview</a></li>
+                <li><a href="{{ url_for('my_courses') }}">My Courses</a></li>
+                <li><a href="{{ url_for('progress') }}">Progress</a></li>
+            </ul>
+        </aside>
+        <section class="courses-section">
+            <h2>My Enrolled Courses</h2>
+            <div class="courses-grid">
+                {% for course in my_courses %}
+                <div class="course-card">
+                    <img src="{{ course.image }}" alt="{{ course.title }}" class="course-image">
+                    <h3>{{ course.title }}</h3>
+                    <p>{{ course.description[:100] }}...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ course.progress }}%;"></div>
+                    </div>
+                    <span class="progress-text">{{ course.progress }}% Complete</span>
+                    <a href="{{ url_for('course_detail', course_id=course.id) }}" class="btn-secondary">Continue Learning</a>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+{% endblock %}

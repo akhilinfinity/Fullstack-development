@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Payment - LearnHub{% endblock %}
+
+{% block content %}
+<div class="container page-section">
+  <div style="max-width: 600px; margin: 0 auto;">
+    <div class="form-container">
+      <h2>Complete Your Purchase</h2>
+      <p class="text-muted mb-3">Secure payment to enroll in this course</p>
+
+      <!-- Course Summary -->
+      <div style="background-color: #F0F9F7; padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid var(--primary);">
+        <h3 style="margin-bottom: 0.5rem; color: var(--secondary);">Order Summary</h3>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+          <span class="text-muted">Course Name</span>
+          <span style="font-weight: 600;">Advanced Web Development</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+          <span class="text-muted">Instructor</span>
+          <span style="font-weight: 600;">John Smith</span>
+        </div>
+        <div style="border-top: 1px solid var(--gray-light); padding-top: 0.75rem; display: flex; justify-content: space-between;">
+          <span style="font-weight: 700;">Total Amount</span>
+          <span style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">$99.99</span>
+        </div>
+      </div>
+
+      {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+      {% endif %}
+
+      <!-- Payment Form -->
+      <form method="POST" action="/payment" novalidate>
+        <div class="form-group">
+          <label for="amount">Amount *</label>
+          <div style="display: flex; align-items: center;">
+            <span style="padding: 0.75rem; background-color: var(--gray-light); border-radius: 6px 0 0 6px; font-weight: 600;">$</span>
+            <input 
+              type="number" 
+              id="amount" 
+              name="amount" 
+              value="99.99"
+              required 
+              placeholder="99.99"
+              step="0.01"
+              aria-label="Payment Amount"
+              style="border-radius: 0 6px 6px 0;"
+              readonly
+            >
+          </div>
+        </div>
+
+        <!-- Card Details -->
+        <div style="background-color: #F8F9FA; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+          <h4 style="margin-bottom: 1rem; color: var(--secondary);">Card Details</h4>
+          
+          <div class="form-group">
+            <label for="cardname">Cardholder Name *</label>
+            <input 
+              type="text" 
+              id="cardname" 
+              placeholder="John Doe"
+              required
+              aria-label="Cardholder Name"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="cardnumber">Card Number *</label>
+            <input 
+              type="text" 
+              id="cardnumber" 
+              placeholder="1234 5678 9012 3456"
+              required
+              pattern="\d{16}"
+              aria-label="Card Number"
+              maxlength="19"
+            >
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="expiry">Expiration Date *</label>
+              <input 
+                type="text" 
+                id="expiry" 
+                placeholder="MM/YY"
+                required
+                aria-label="Expiration Date"
+                pattern="\d{2}/\d{2}"
+                maxlength="5"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="cvv">CVV *</label>
+              <input 
+                type="text" 
+                id="cvv" 
+                placeholder="123"
+                required
+                aria-label="CVV"
+                pattern="\d{3,4}"
+                maxlength="4"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Terms -->
+        <div style="margin-bottom: 1.5rem; display: flex; gap: 0.75rem; align-items: flex-start;">
+          <input 
+            type="checkbox" 
+            id="terms" 
+            required
+            style="margin-top: 0.5rem; cursor: pointer;"
+          >
+          <label for="terms" style="margin-bottom: 0; cursor: pointer;">
+            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Pay Now</button>
+
+        <p class="text-center mt-3">
+          <a href="/courses">← Back to Courses</a>
+        </p>
+      </form>
+
+      <!-- Security Info -->
+      <div style="background-color: #F0F9F7; padding: 1rem; border-radius: 12px; margin-top: 1.5rem; text-align: center;">
+        <p class="text-muted" style="font-size: 0.9rem;">
+          🔒 Your payment is secured with 256-bit encryption
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
